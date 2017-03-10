@@ -1,0 +1,34 @@
+# AllScale API Wiki
+
+Welcome to the AllScale API wiki, your main source for information, tutorials, and HowTos for building efficient parallel applications -- according to our main objective:
+
+<p align="center">
+To enable developers to be <b>productive</b> and to <b>port</b> their <b>applications</b> to <b>any scale of system.</b>
+</p>
+
+---
+
+## Table of Contents:
+* **Basics:**
+  * [[Quickstart|Quickstart]] - get yourself a running example in 2 minutes
+  * [[The Big Picture|BigPicture]] - an overview on the AllScale environment
+  * [[Installation|Install]] - all you need to know to get started
+* **Tutorials:**
+  * [[Matrix Multiplication|MatrixMul]] - the one parallel code everybody understands
+  * [[Heat Stencil|HeatStencil]] - how to write a simple stencil based heat equation solver
+  * [[Unstructured Multi-Grid Meshes|Meshes]] - getting interesting
+  * [[Nested Recursive Parallelism|RecursiveParallelism]] - our speciality
+  * [[Structured IO|IO]] - since without it, there is no point of doing anything
+* **Advanced Topics:**
+  * [[The prec Operator|Prec]] - one to rule them all
+  * [[Treetures|Treeture]] - orchestrating recursive tasks
+  * [[Data Items|DataItems]] - going deep into the rabbit's hole
+* **Reference:**
+  * **Operators:**
+    * [[Pfor|Pfor]] - parallel loops, what else?
+    * [[Stencil|Stencil]] - stencil operator for PDEs on grids
+    * [[VCycle|VCycle]] - solving PDEs on meshes
+  * **Data Structures:**
+    * [[Grid|Grid]] - n-dimensional, regular grids
+    * [[Bag|Bag]] - an unordered set of elements
+    * [[Mesh|Mesh]] - everything that doesn't fit in a grid
