@@ -1,5 +1,3 @@
-# AllScale API Wiki
-
 Welcome to the AllScale API wiki, your main source for information, tutorials, and HowTos for building efficient parallel applications -- according to our main objective:
 
 <p align="center">
