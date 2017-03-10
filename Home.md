@@ -1,4 +1,4 @@
-Welcome to the AllScale API wiki, your main source for information, tutorials, and HowTos for building efficient parallel applications -- according to our main objective:
+Welcome to the AllScale API wiki, your main source for information, tutorials, and HowTos for building efficient parallel applications -- according to our project's objective:
 
 <p align="center">
 To enable developers to be <b>productive</b> and to <b>port</b> their <b>applications</b> to <b>any scale of system.</b>
