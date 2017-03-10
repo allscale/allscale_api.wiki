@@ -11,6 +11,8 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Quickstart|Quickstart]] - get yourself a running example in 2 minutes
   * [[The Big Picture|BigPicture]] - an overview on the AllScale environment
   * [[Installation|Install]] - all you need to know to get started
+  * [[Execution|Execution]] - fun with binaries
+  * [[Profiling|Profiling]] - get to know the nature of your application
 * **Tutorials:**
   * [[Matrix Multiplication|MatrixMul]] - the one parallel code everybody understands
   * [[Heat Stencil|HeatStencil]] - how to write a simple stencil based heat equation solver
