@@ -17,11 +17,11 @@
   * [[Data Items|DataItems]]
 * **Reference:**
   * [[Overview|Overview]]
-  * **Operators:**
-    * [[Pfor|Pfor]]
-    * [[Stencil|Stencil]]
-    * [[VCycle|VCycle]]
   * **Data Structures:**
     * [[Grid|Grid]]
     * [[Bag|Bag]]
     * [[Mesh|Mesh]]
+  * **Operators:**
+    * [[Pfor|Pfor]]
+    * [[Stencil|Stencil]]
+    * [[VCycle|VCycle]]
