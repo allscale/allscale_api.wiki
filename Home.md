@@ -25,11 +25,11 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Data Items|DataItems]] - going deep into the rabbit's hole
 * **Reference:**
   * [[Overview|Overview]] - a brief introduction of the goods and services
-  * **Operators:**
-    * [[Pfor|Pfor]] - parallel loops, what else?
-    * [[Stencil|Stencil]] - stencil operator for PDEs on grids
-    * [[VCycle|VCycle]] - solving PDEs on meshes
   * **Data Structures:**
     * [[Grid|Grid]] - n-dimensional, regular grids
     * [[Bag|Bag]] - an unordered set of elements
     * [[Mesh|Mesh]] - everything that doesn't fit in a grid
+  * **Operators:**
+    * [[Pfor|Pfor]] - parallel loops, what else?
+    * [[Stencil|Stencil]] - stencil operator for PDEs on grids
+    * [[VCycle|VCycle]] - solving PDEs on meshes
