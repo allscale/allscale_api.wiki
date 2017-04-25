@@ -33,7 +33,11 @@ profile_log.0007
 
 ## Visualizing Profile Logs
 
-The log files previously generated can be parsed by the `allscale-perf` tool (to be found at `api/allscale-perf` in your build folder) which creates a JavaScript-based visualization of the data
+The log files previously generated can be parsed by the `allscale-perf` tool (to be found at `api/allscale-perf` in your build folder) which creates a JavaScript-based visualization of the data. Simply run
+```
+api/allscale-perf
+```
+in the directory that holds the profile logs, and it will generate a `report.html`.
 
 ![AllScale shared memory performance visualization](images/perf-visualization.png)
 
