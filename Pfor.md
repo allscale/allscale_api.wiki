@@ -123,13 +123,13 @@ using namespace allscale::api::user;
 const int N = 200;
 
 // increment each element by one
-void initAndIncrement(std::array<int,N>& data) {
+void initAndIncrement(const std::array<int,N>& data, std::array<int,N>& output) {
   auto ref = pfor(0,N,[&](int i) {
-    data[i] = 1;
+    output[i] = 0;
   });
   // second pfor will execute iteration i after first pfor has finished iterations i-1, i and i+1
   pfor(1,N-1,[&](int i) {
-    data[i] = data[i+1] + data[i-1];
+    output[i] += data[i+1] + data[i] + data[i-1];
   }, neighborhood_sync(ref));
 }
 ````
