@@ -6,7 +6,7 @@
   * [[Execution|Execution]]
   * [[Profiling|Profiling]]
 * **Tutorials:**
-  * [[Matrix Multiplication|MatrixMul]]
+  * [[Matrix Multiplication|MatrixMultiplication]]
   * [[Heat Stencil|HeatStencil]]
   * [[Unstructured Multi-Grid Meshes|Meshes]]
   * [[Nested Recursive Parallelism|RecursiveParallelism]]
