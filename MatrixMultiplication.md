@@ -134,6 +134,7 @@ using namespace allscale::api::user;
 
 const int N = 100;
 using Matrix = data::StaticGrid<double,N,N>;
+using Point = allscale::utils::Vector<int,2>;
 
 Matrix operator*(const Matrix& a, const Matrix& b) {
 	Matrix c;
