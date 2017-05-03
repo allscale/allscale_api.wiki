@@ -14,7 +14,7 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Execution|Execution]] - fun with binaries
   * [[Profiling|Profiling]] - get to know the nature of your application
 * **Tutorials:**
-  * [[Matrix Multiplication|MatrixMul]] - the one parallel code everybody understands
+  * [[Matrix Multiplication|MatrixMultiplication]] - the one parallel code everybody understands
   * [[Heat Stencil|HeatStencil]] - how to write a simple stencil based heat equation solver
   * [[Unstructured Multi-Grid Meshes|Meshes]] - getting interesting
   * [[Nested Recursive Parallelism|RecursiveParallelism]] - our speciality
