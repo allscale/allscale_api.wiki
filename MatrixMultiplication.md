@@ -1,5 +1,5 @@
 # Matrix Multiplication
-The objective of this simple tutorial is to illustrate a user's basic interaction with the AllScale API based on a well known example code. The codes presented in this tutorial are snippets extracted from the (not much longer) full implementation of the covered development steps. These steps can be obtained from the associated [Matrix Multiplication tutorial sources](https://github.com/allscale/allscale_api/tree/master/code/api/tutorial/matrix_multiplication) directory.
+The objective of this simple tutorial is to illustrate a user's basic interaction with the AllScale API based on a well known example code. The codes presented in this tutorial are snippets extracted from the (not much longer) full implementation of the covered development steps. These steps can be obtained from the associated [Matrix Multiplication tutorial sources](https://github.com/allscale/allscale_api/tree/master/code/tutorials/src/matrix_multiplication) directory.
 
 ## Sequential Implementation
 A basic, sequential C-style implementation of a matrix multiplication operation in C++ could be as simple as the following code example:
@@ -17,7 +17,7 @@ double** mm(double** a, double** b) {
 	return c;
 }
 ````
-A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/api/tutorial/matrix_multiplication/00_c_style.cxx). 
+A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/matrix_multiplication/00_c_style.cxx). 
 
 Although functionally correct, this version does not utilize C++ capabilities to abstract data structures and to implicitly manage the lifetime of objects automatically. This leads to the need of a large amount of boiler plate code, as can be seen in the full code version, that skilled C++ developers would avoid through the proper utilization of containers.
 
@@ -41,7 +41,7 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
 	return c;
 }
 ````
-A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/api/tutorial/matrix_multiplication/01_basic.cxx). 
+A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/matrix_multiplication/01_basic.cxx). 
 
 In this version, matrices are encoded through nested instantiations of the `std::array` container. This way, memory management is done automatically by the implementation of this container. This significantly reduces the amount of boilerplate code required for handling matrices, as can be seen by comparing the full code examples.
 
@@ -79,7 +79,7 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
 	return c;
 }
 ````
-A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/api/tutorial/matrix_multiplication/02_data_structure.cxx). 
+A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/matrix_multiplication/02_data_structure.cxx). 
 
 The `StaticGrid<double,N,N>` container constitutes a two-dimensional array of doubles, allocated on the heap, making move-operations O(1). The number of dimensions may thereby be freely chosen. For instance, `StaticGrid<double,N>` could be utilized as a vector of N elements, while `StaticGrid<double,N,N,N>` provides a cube of NxNxN doubles.
 
@@ -115,7 +115,7 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
 	return c;
 }
 ````
-A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/api/tutorial/matrix_multiplication/03_pfor_simple.cxx). 
+A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/matrix_multiplication/03_pfor_simple.cxx). 
 
 Note the additional include of the `pfor.h` header, providing the implementation of the `pfor` operator replacing the outermost for loop. Thereby, the original body of the loop is passed in the form of a lambda to the `pfor`, which is invoking the body for each iterator `i` value between `0` and `N`.
 
@@ -149,6 +149,6 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
 	return c;
 }
 ````
-A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/api/tutorial/matrix_multiplication/04_pfor_collapsed.cxx). 
+A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/matrix_multiplication/04_pfor_collapsed.cxx). 
 
 In this version, the two outer loops are collapsed into a single, 2-dimensional for loop covering the cartesian product of the iteration spaces of the loops it replaced. Furthermore, the iteration space will not be processed by linear scanning through it as the original loops did, but by recursively sub-dividing it along alternating dimensions -- leading to a tiling-like localization of data accesses.
