@@ -48,7 +48,7 @@ In this version, matrices are encoded through nested instantiations of the `std:
 We will use this example code as the base line reference to illustrate the process of parallelizing the given algorithm using the AllScale API.
 
 ## Fixing the Data Structures
-Although already much more compact than a C-style implementation of a matrix multiplication, the second version above still exhibits some subtile issues:
+Although already much more compact than a C-style implementation of a matrix multiplication, the second version above still exhibits some subtle issues:
  - the memory of matrices is allocated on the stack; thus, for larger matrices the limitations of the stack will be quickly exceeded, causing the execution to crash
  - due to their internal representation, the content of arrays needs to be copied whenever being passed by value as a parameter or returned from a function; while sometimes being optimized out by the compiler, in general this may cause unnecessary computational work
 
@@ -65,7 +65,7 @@ using namespace allscale::api::user;
 const int N = 100;
 using Matrix = data::StaticGrid<double,N,N>;
 
-// computes the product of two matrixes
+// computes the product of two matrices
 Matrix operator*(const Matrix& a, const Matrix& b) {
 	Matrix c;
 	for(int i=0; i<N; ++i) {
@@ -83,7 +83,7 @@ A full version of this example can be obtained from [here](https://github.com/al
 
 The `StaticGrid<double,N,N>` container constitutes a two-dimensional array of doubles, allocated on the heap, making move-operations O(1). The number of dimensions may thereby be freely chosen. For instance, `StaticGrid<double,N>` could be utilized as a vector of N elements, while `StaticGrid<double,N,N,N>` provides a cube of NxNxN doubles.
 
-Note the subtile difference in addressing elements of a `StaticGrid` compared to the syntax used for nested `std::array`s. While for the array example two subscript operator (`[]`) calls are required, the `StaticGrid` enables access to its elements through a single call, accepting a pair of indices.
+Note the subtle difference in addressing elements of a `StaticGrid` compared to the syntax used for nested `std::array`s. While for the array example two subscript operator (`[]`) calls are required, the `StaticGrid` enables access to its elements through a single call, accepting a pair of indices.
 
 Besides compensating for the issues of the `std::array` approach pointed out above, the switch to `StaticGrid` has one additional side effect: `StaticGrid` implements the _Data Item_ concept, and may thus be automatically distributed throughout a distributed memory system if accessed by parallel code facilitating distributed memory parallelism. However, so far, our matrix multiplication code is still sequential.
 
@@ -100,7 +100,7 @@ using namespace allscale::api::user;
 const int N = 100;
 using Matrix = data::StaticGrid<double,N,N>;
 
-// computes the product of two matrixes
+// computes the product of two matrices
 Matrix operator*(const Matrix& a, const Matrix& b) {
 	Matrix c;
 	// in parallel, for each resulting element ...
@@ -151,4 +151,4 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
 ````
 A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/matrix_multiplication/04_pfor_collapsed.cxx). 
 
-In this version, the two outer loops are collapsed into a single, 2-dimensional for loop covering the cartesian product of the iteration spaces of the loops it replaced. Furthermore, the iteration space will not be processed by linear scanning through it as the original loops did, but by recursively sub-dividing it along alternating dimensions -- leading to a tiling-like localization of data accesses.
+In this version, the two outer loops are collapsed into a single, 2-dimensional for loop covering the Cartesian product of the iteration spaces of the loops it replaced. Furthermore, the iteration space will not be processed by linear scanning through it as the original loops did, but by recursively sub-dividing it along alternating dimensions -- leading to a tiling-like localization of data accesses.
