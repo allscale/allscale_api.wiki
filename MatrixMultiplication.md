@@ -1,6 +1,13 @@
 # Matrix Multiplication
 The objective of this simple tutorial is to illustrate a user's basic interaction with the AllScale API based on a well known example code. The codes presented in this tutorial are snippets extracted from the (not much longer) full implementation of the covered development steps. These steps can be obtained from the associated [Matrix Multiplication tutorial sources](https://github.com/allscale/allscale_api/tree/master/code/tutorials/src/matrix_multiplication) directory.
 
+## Overview
+This tutorial covers the following steps:
+ - [Sequential Implementation](#sequential-implementation) - an initial reference version
+ - [Fixing the Data Structures](fixing-the-data-structures) - adapting AllScale data structures
+ - [Parallelization](#parallelization) - distributing computation to parallel resources
+ - [Tuning](#tuning) - exemplary performance improvement step
+
 ## Sequential Implementation
 A basic, sequential C-style implementation of a matrix multiplication operation in C++ could be as simple as the following code example:
 ````Cpp
