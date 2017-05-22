@@ -4,7 +4,7 @@ The objective of this simple tutorial is to illustrate a user's basic interactio
 ## Overview
 This tutorial covers the following steps:
  - [Sequential Implementation](#sequential-implementation) - an initial reference version
- - [Fixing the Data Structures](fixing-the-data-structures) - adapting AllScale data structures
+ - [Fixing the Data Structures](#fixing-the-data-structures) - adapting AllScale data structures
  - [Parallelization](#parallelization) - distributing computation to parallel resources
  - [Tuning](#tuning) - exemplary performance improvement step
 
