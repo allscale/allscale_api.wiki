@@ -1,5 +1,22 @@
 # Heat Stencil
+The objective of this tutorial is to illustrate the usage of slightly advanced features offered by the AllScale API. Those features are demonstrated through the step-by-step development of a 2D 5-point stencil code. The covered features include:
+ - the utilization of asynchronous parallel loops and loop dependencies
+ - the usage of the stencil operator
 
+The codes presented in this tutorial are extracted from the (not much longer) full implementation of the covered development steps. These steps can be obtained from the associated [Heat Stencil tutorial sources](https://github.com/allscale/allscale_api/tree/master/code/tutorials/src/heat_stencil) directory.
+
+
+## Overview
+This tutorial covers the following steps:
+ - [Sequential Implementation](#sequential-implementation) - an initial C++ reference version of a 2D 5-point stencil
+ - [Using AllScale Data Structures](#using-allscale-data-structures) - adapting AllScale data structures
+ - [Parallelization](#parallelization) - distributing computation to parallel resources
+ - [Reducing Synchronization Dependencies](#reducing-synchronization-dependencies) - on the space domain
+ - [Overlapping Time Steps](#overlapping-time-steps) - breaking global synchronization over time steps
+ - [Using the Stencil Operator](#using-the-stencil-operator) - a higher level stencil operator
+
+
+## Sequential Implementation
 Starting from a basic sequential implementation...
 
 ````Cpp
@@ -26,7 +43,7 @@ void computeHeat2D(Grid* bufferA, Grid* bufferB) {
 }
 ````
 
-## Fixing the Data Structure
+## Using AllScale Data Structures
 
 ````Cpp
 
@@ -57,8 +74,6 @@ Side effects:
 
 ## Parallelization
 
-### Using the `pfor` Operator
-
 ````Cpp
 #include "allscale/api/user/data/grid.h"
 #include "allscale/api/user/operator/pfor.h"
@@ -82,7 +97,7 @@ void computeHeat2D(Grid& bufferA, Grid& bufferB) {
 }
 ````
 
-### Reducing the Amount of Global Synchronization
+## Reducing Synchronization Dependencies
 
 ````Cpp
 #include "allscale/api/user/data/grid.h"
@@ -106,7 +121,7 @@ void computeHeat2D(Grid& bufferA, Grid& bufferB) {
 }
 ````
 
-### Removing Global Synchronization
+## Overlapping Time Steps
 
 ````Cpp
 #include "allscale/api/user/data/grid.h"
@@ -132,7 +147,7 @@ void computeHeat2D(Grid& bufferA, Grid& bufferB) {
 }
 ````
 
-### Using the `stencil` Operator
+## Using the Stencil Operator
 
 ````Cpp
 #include "allscale/api/user/data/grid.h"
