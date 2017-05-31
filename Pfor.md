@@ -7,19 +7,80 @@ The `pfor` operator iterates over a given iterator range and applies a given fun
 Multiple signatures are offered for the `pfor` operator:
 
 ````Cpp
-pfor(Iterator begin, Iterator end, Body body);
-````
-takes two iterators `begin` and `end` spanning a range and applies a function `body` to each element.
+#include "api/user/operator/pfor.h"
 
-````Cpp
-loop_reference pfor(Iterator begin, Iterator end, Body body, Dependency dependency);
-````
-takes two iterators `begin` and `end` spanning a range and applies a function `body` to each element after the specified `dependency` requirements have been fulfilled. `dependency` can be `one_on_one` or `neighborhood_sync` (see the [synchronization examples](Pfor#synchronization)).
 
-For convenience, there are also overloads that iterate over the entire range of a container:
-````Cpp
-pfor(Container container, Body body);
-pfor(Container container, Body body, Dependency dependency);
+template<typename Iter, typename Body, typename Dependency>
+detail::loop_reference<Iter> allscale::api::user::pfor(const detail::range<Iter>& r,
+                                                       const Body& body,
+                                                       const Dependency& dependency 
+                                                       );
+template<typename Iter, typename Body>
+detail::loop_reference<Iter> allscale::api::user::pfor(const detail::range<Iter>& r,
+                                                       const Body& body, 
+                                                       const no_dependencies& = no_dependencies()
+                                                       );
+template<typename Iter, size_t dims, typename Body>
+detail::loop_reference<std::array<Iter,dims>> allscale::api::user::pfor(const std::array<Iter,dims>& a, 
+                                                                        const std::array<Iter,dims>& b, 
+                                                                        const Body& body
+                                                                        );
+template<typename Iter, size_t dims, typename Body, typename Dependency>
+detail::loop_reference<std::array<Iter,dims>> allscale::api::user::pfor(const std::array<Iter,dims>& a, 
+                                                                        const std::array<Iter,dims>& b, 
+                                                                        const Body& body, 
+                                                                        const Dependency& dependency
+                                                                        );
+template<typename Iter, typename Body, typename Dependency>
+detail::loop_reference<Iter> allscale::api::user::pfor(const Iter& a, 
+                                                       const Iter& b, 
+                                                       const Body& body, 
+                                                       const Dependency& dependency
+                                                       );
+template<typename Iter, typename Body>
+detail::loop_reference<Iter> allscale::api::user::pfor(const Iter& a, 
+                                                       const Iter& b, 
+                                                       const Body& body
+                                                       );
+template<typename Container, typename Op>
+detail::loop_reference<typename Container::iterator> allscale::api::user::pfor(Container& c,
+                                                                               const Op& op
+                                                                               );
+template<typename Container, typename Op, typename Dependency>
+std::enable_if_t<detail::is_loop_dependency<Dependency>::value,detail::loop_reference<typename Container::iterator>>
+allscale::api::user::pfor(Container& c, 
+                          const Op& op, 
+                          const Dependency& dependency
+                          );
+template<typename Container, typename Op>
+detail::loop_reference<typename Container::const_iterator> allscale::api::user::pfor(const Container& c,
+                                                                                     const Op& op
+                                                                                     );
+template<typename Container, typename Op, typename Dependency>
+detail::loop_reference<typename Container::const_iterator> allscale::api::user::pfor(const Container& c,
+                                                                                     const Op& op, 
+                                                                                     const Dependency& dependency
+                                                                                     );
+template<typename Elem, size_t dims, typename Body>
+detail::loop_reference<utils::Vector<Elem,dims>> allscale::api::user::pfor(const utils::Vector<Elem,dims>& a,
+                                                                           const utils::Vector<Elem,dims>& b,
+                                                                           const Body& body
+                                                                           );
+template<typename Elem, size_t dims, typename Body, typename Dependencies>
+detail::loop_reference<utils::Vector<Elem,dims>> allscale::api::user::pfor(const utils::Vector<Elem,dims>& a, 
+                                                                           const utils::Vector<Elem,dims>& b, 
+                                                                           const Body& body, 
+                                                                           const Dependencies& dependencies
+                                                                           );
+template<typename Elem, size_t Dims, typename Body>
+detail::loop_reference<utils::Vector<Elem,dims>> allscale::api::user::pfor(const utils::Vector<Elem,Dims>& a, 
+                                                                           const Body& body
+                                                                           );
+template<typename Elem, size_t Dims, typename Body, typename Dependencies>
+detail::loop_reference<utils::Vector<Elem,dims>> allscale::api::user::pfor(const utils::Vector<Elem,Dims>& a, 
+                                                                           const Body& body, 
+                                                                           const Dependencies& dependencies
+                                                                           );
 ````
 
 ## Examples
