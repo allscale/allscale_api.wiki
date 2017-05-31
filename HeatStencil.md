@@ -46,7 +46,7 @@ A full version of this example can be obtained from [here](https://github.com/al
 
 The two 2D buffers holding the data for the stencil computation are encoded using nested instances of the `std::array` container, which provides automatic memory management. The body of the innermost loop represents the update function applied to every element.
 
-## Fixing the Data Structures
+## Using AllScale Data Structures
 
 The implementation above holds two subtle yet significant drawbacks:
 * the memory of matrices is allocated on the stack; thus, for larger matrices the limitations of the stack will be quickly exceeded, causing the execution to crash
