@@ -26,7 +26,7 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
 * **Reference:**
   * [[Overview|Overview]] - a brief introduction of the goods and services
   * **Data Structures:**
-    * [[Static Grid|StaticGrid]] - n-dimensional, regular, statically-sized grids
+    * [[StaticGrid|StaticGrid]] - n-dimensional, regular, statically-sized grids
     * [[Grid|Grid]] - n-dimensional, regular, dynamically-sized grids
     * [[Bag|Bag]] - an unordered set of elements
     * [[Mesh|Mesh]] - everything that doesn't fit in a grid
