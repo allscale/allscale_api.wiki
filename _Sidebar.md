@@ -18,6 +18,7 @@
 * **Reference:**
   * [[Overview|Overview]]
   * **Data Structures:**
+    * [[StaticGrid|StaticGrid]]
     * [[Grid|Grid]]
     * [[Bag|Bag]]
     * [[Mesh|Mesh]]
