@@ -17,10 +17,12 @@
   * [[Data Items|DataItems]]
 * **Reference:**
   * [[Overview|Overview]]
+  * **Utilities:**
+    * [[Bag|Bag]]
+    * [[Vector|Vector]]
   * **Data Structures:**
     * [[StaticGrid|StaticGrid]]
     * [[Grid|Grid]]
-    * [[Bag|Bag]]
     * [[Mesh|Mesh]]
   * **Operators:**
     * [[Pfor|Pfor]]
