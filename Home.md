@@ -25,7 +25,7 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Data Items|DataItems]] - going deep into the rabbit's hole
 * **Reference:**
   * [[Overview|Overview]] - a brief introduction of the goods and services
-  * **Utilities**
+  * **Utilities:**
     * [[Bag|Bag]] - an unordered set of elements
     * [[Vector|Vector]] - exactly what you expect, with an arbitrary number of dimensions
   * **Data Structures:**
