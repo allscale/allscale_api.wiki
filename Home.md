@@ -25,10 +25,12 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Data Items|DataItems]] - going deep into the rabbit's hole
 * **Reference:**
   * [[Overview|Overview]] - a brief introduction of the goods and services
+  * **Utilities**
+    * [[Bag|Bag]] - an unordered set of elements
+    * [[Vector|Vector]] - exactly what you expect, with an arbitrary number of dimensions
   * **Data Structures:**
     * [[StaticGrid|StaticGrid]] - n-dimensional, regular, statically-sized grids
     * [[Grid|Grid]] - n-dimensional, regular, dynamically-sized grids
-    * [[Bag|Bag]] - an unordered set of elements
     * [[Mesh|Mesh]] - everything that doesn't fit in a grid
   * **Operators:**
     * [[Pfor|Pfor]] - parallel loops, what else?
