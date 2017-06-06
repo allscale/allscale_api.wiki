@@ -1,5 +1,7 @@
 # StaticGrid
 
+`#include "allscale/api/user/data/static_grid.h"`
+
 The `StaticGrid` data structure represents a regular n-dimensional array of values, with a statically-fixed number of dimensions and a statically-fixed size.
 
 ## Member types
@@ -18,7 +20,7 @@ The `StaticGrid` data structure represents a regular n-dimensional array of valu
 | `StaticGrid(const StaticGridPoint<dimensions>& size)` | Constructs a `StaticGrid` accepting a size parameter for compatibility with `Grid`, `size` must match the statically-defined size of the `StaticGrid` |
 | `StaticGrid(StaticGrid&&)` | Move constructor |
 | `StaticGrid& operator=(StaticGrid&&)` | Move assignment operator |
-| `coordinate_type size() const` | Returns the size of the `StaticGrid`. |
+| `coordinate_type size() const` | Returns the size of the `StaticGrid` |
 | `bool operator==(const StaticGrid& other) const` | Compares the full content of the `StaticGrid` |
 | `T& operator[](const coordinate_type& index)` | Mutable read/write access operator |
 | `const T& operator[](const coordinate_type& index) const` | Immutable read/write access operator |
