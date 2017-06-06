@@ -1,6 +1,11 @@
-# Bag
+# `allscale::utils::Bag`
 
-`#include "allscale/utils/bag.h"`
+Defined in header `"allscale/utils/bag.h"`
+
+```Cpp
+template<typename T>
+class Bag;
+```
 
 The `Bag` container represents an unordered set of elements, potentially including duplicates.
 

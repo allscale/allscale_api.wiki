@@ -1,6 +1,11 @@
-# Vector
+# `allscale::utils::Vector`
 
-`#include "allscale/utils/vector.h"`
+Defined in header `"allscale/utils/vector.h"`
+
+```Cpp
+template<typename T, std::size_t Dims>
+class Vector;
+```
 
 The `Vector` container represents an array of elements. It is most notably used as the `coordinate_type` of data structures such as [[Grid]] and [[StaticGrid]]. Special overloads are provided for one-, two-, and three-dimensional vectors that provide named members for their elements (`x` for `Vector<1>`, `x` and `y` for `Vector<2>`, and `x`, `y`, and `z` for `Vector<3>`).
 

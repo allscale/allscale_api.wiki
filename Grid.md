@@ -1,6 +1,11 @@
-# Grid
+# `allscale::api::user::data::Grid`
 
-`#include "allscale/api/user/data/grid.h"`
+Defined in header `"allscale/api/user/data/grid.h"`
+
+```Cpp
+template<typename T, std::size_t Dims = 2>
+class Grid;
+```
 
 The `Grid` data structure represents a regular n-dimensional array of values, with a statically-fixed number of dimensions, and a size to be defined at creation.
 

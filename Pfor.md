@@ -1,6 +1,6 @@
-# Pfor
+# `allscale::api::user::pfor`
 
-`#include "api/user/operator/pfor.h"`
+Defined in header `"allscale/api/user/operator/pfor.h"`
 
 The `pfor` operator iterates over a given iterator range and applies a given function (loop body) to the elements of this range in parallel.
 

@@ -1,6 +1,11 @@
-# StaticGrid
+# `allscale::api::user::data::StaticGrid`
 
-`#include "allscale/api/user/data/static_grid.h"`
+Defined in header `"allscale/api/user/data/static_grid.h"`
+
+```Cpp
+template<typename T, std::size_t ... Sizes>
+class StaticGrid;
+```
 
 The `StaticGrid` data structure represents a regular n-dimensional array of values, with a statically-fixed number of dimensions and a statically-fixed size.
 
