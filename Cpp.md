@@ -16,6 +16,6 @@ For those who prefer tangible material, we would recommend the following books:
   - Effective STL
 
 # Online References
-The following online services provide great references to the constructs offered by C++'s standard API:
+The following online services provide great references to C++'s standard library:
 - [cppreference.com](http://en.cppreference.com/w/) a great, modern online C++ reference for the standard library
 - [cplusplus.com reference](http://www.cplusplus.com/reference/) a online C/C++ reference, comprising standard library functionality, as well as additional system specific constructs (e.g. POSIX)
