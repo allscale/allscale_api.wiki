@@ -5,6 +5,7 @@
   * [[Installation|Install]]
   * [[Execution|Execution]]
   * [[Profiling|Profiling]]
+  * [[Learning C/C++|Cpp]]
 * **Tutorials:**
   * [[Matrix Multiplication|MatrixMultiplication]]
   * [[Heat Stencil|HeatStencil]]
