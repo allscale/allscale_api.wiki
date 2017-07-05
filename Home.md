@@ -13,7 +13,7 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Installation|Install]] - all you need to know to get started
   * [[Execution|Execution]] - fun with binaries
   * [[Profiling|Profiling]] - get to know the nature of your application
-  * [[Learning C/C++|C++]] - references to C++ learning material 
+  * [[Learning C/C++|C++]] - references to C/C++ learning material 
 * **Tutorials:**
   * [[Matrix Multiplication|MatrixMultiplication]] - the one parallel code everybody understands
   * [[Heat Stencil|HeatStencil]] - how to write a simple stencil based heat equation solver
