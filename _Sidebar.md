@@ -24,6 +24,7 @@
   * **Data Structures:**
     * [[StaticGrid|StaticGrid]]
     * [[Grid|Grid]]
+    * [[AdaptiveGrid|AdaptiveGrid]]
     * [[Mesh|Mesh]]
   * **Operators:**
     * [[Pfor|Pfor]]
