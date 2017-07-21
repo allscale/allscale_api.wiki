@@ -32,6 +32,7 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * **Data Structures:**
     * [[StaticGrid|StaticGrid]] - n-dimensional, regular, statically-sized grids
     * [[Grid|Grid]] - n-dimensional, regular, dynamically-sized grids
+    * [[AdaptiveGrid|AdaptiveGrid]] - just like Grids, but refineable
     * [[Mesh|Mesh]] - everything that doesn't fit in a grid
   * **Operators:**
     * [[Pfor|Pfor]] - parallel loops, what else?
