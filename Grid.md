@@ -28,7 +28,7 @@ The `Grid` data structure represents a regular n-dimensional array of values, wi
 | `const T& operator[](const coordinate_type& index) const` | Immutable read/write access operator |
 | `template<typename Op>`<br/>`void forEach(const Op& op) const` | Sequential scan through all elements of the `Grid` with immutable element access |
 | `template<typename Op>`<br/>`void forEach(const Op& op)` | Sequential scan through all elements of the `Grid` with mutable element access |
-| `template<typename Op>`<br/>`auto pforEach(const Op& op) const` | Parllel scan through all elements of the `Grid` with immutable element access |
+| `template<typename Op>`<br/>`auto pforEach(const Op& op) const` | Parallel scan through all elements of the `Grid` with immutable element access |
 | `template<typename Op>`<br/>`auto pforEach(const Op& op)` | Parallel scan through all elements of the `Grid` with mutable element access |
 
 ## Examples
