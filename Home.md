@@ -19,6 +19,7 @@ To enable developers to be <b>productive</b> and to <b>port</b> their <b>applica
   * [[Heat Stencil|HeatStencil]] - how to write a simple stencil based heat equation solver
   * [[Unstructured Multi-Grid Meshes|Meshes]] - getting interesting
   * [[Nested Recursive Parallelism|RecursiveParallelism]] - our speciality
+  * [[Simulation with AdaptiveGrid|SimulationAdaptiveGrid]] - how to simulate using refineable grids
   * [[Structured IO|IO]] - since without it, there is no point of doing anything
 * **Advanced Topics:**
   * [[The prec Operator|Prec]] - one to rule them all
