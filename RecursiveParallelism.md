@@ -59,91 +59,102 @@ That's it! The code is now parallel. `prec` will automatically fall back to a se
 
 ## Sequential Implementation N-Queens
 
-This section deals with a slightly more complex problem, namely the n-queens problem:
-
+This section deals with a slightly more complex problem, namely the n-queens problem.
+We first define the `struct Assignment` which keeps track of the current assignment:
 ````Cpp
-int valid_pos(std::vector<int> queens, int n, int pos) {
-	for(int i = 0; i < n; i++) {
-		if(queens[i] == pos || abs(i - n) == abs(queens[i] - pos))
-			return 0;
-	}
-	return 1;
-}
+struct Assignment {
+    
+    int column;				// < the number of columns assigned so far
+    int row;				// < the row this queen is placed
+    const Assignment* rest;	// < the rest of this assignment
 
-int n_queens(std::vector<int> queens, int index, int N) {
-	if(index >= N) {
+    Assignment()
+        : column(-1), row(0), rest(nullptr) {}
+
+    Assignment(int row, const Assignment& rest)
+        : column(rest.column+1), row(row), rest(&rest) {}
+
+    int size() const {
+        return column + 1;
+    }
+
+    bool valid(int r) const {
+        return valid(r,column+1);
+    }
+
+    bool valid(int r, int c) const {
+        assert_lt(column,c);
+        // check end of assignment
+        if (column<0) return true;
+        // if in same row => fail
+        if (row == r) return false;
+        // if on same diagonal => fail
+        auto diff = c - column;
+        if (row + diff == r || row - diff == r) return false;
+        // check nested
+        return rest->valid(r,c);
+    }
+};
+````
+Additionally to the assignment the struct also provides a method to check if the next queen can be placed at a certain position.
+
+For the actual algorithm to compute the number of valid n-queens chessboards the code may look like this:
+````Cpp
+int n_queens(const Assignment& a, int size) {
+	if(a.size() >= size)
 		return 1;
+
+	int solution = 0;
+
+	for(int i = 0; i < size; i++) {
+		if(a.valid(i))
+			solution += n_queens(Assignment(i, a), size);
 	}
-
-	int solutions = 0;
-
-	for(int i = 0; i < N; i++) {
-		if(!valid_pos(queens, index, i))
-			continue;
-		queens[index] = i;
-		solutions += n_queens(queens, index + 1, N);
-	}
-
-	return solutions;
+	
+	return solution;
 }
 ````
-A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/prec/00_nqueens_c_style.cxx). 
 
-The chessboard is represented by a `vector` of size `N`. If the `i`-th value in the vector is set to `j`, then there is a queen in row `i` and column `j`. There is no need of a 2D array because there will never be two queens in the same row. The function `valid_pos` checks if the next queen can be placed on the desired position `pos`.
+A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/prec/02_nqueens_c_style.cxx). 
+
+
+The current chessboard is represented by the `struct Assignment`. The function `valid` checks if the next queen can be placed at the desired position `r`.
 
 A single recursive call checks all possible next position of the queen and only recursively calls if the position of the queen is valid.
-The call `n_queens(std::vector<int>(N, 0), 0, N)` will return the number of solutions to place `N` queens on a `N x N` field.
-The recursion base of the recursive function is reached if `index >= N` which means that all queens are on the board and don't threaten each other.
+The call `n_queens(Assignment(), N)` will return the number of solutions to place `N` queens on a `N x N` field.
+The recursion base of the recursive function is reached if `a.size() >= size` which means that all queens are on the board and don't threaten each other.
 
 ## Parallelization N-Queens
 
-To parallelize the n-queens problem we capture the arguments of the recursive call in a single struct because the lambdas only accepts a single argument for the recursive calls:
+The version using the `prec` operator may look like this:
 
 ````Cpp
-struct qdata {
-	std::vector<int> queens;
-	int index;
-	int size;
-};
+int nqueens(int size) {
+    // create the recursive version
+    auto compute = prec(
+        [size](const Assignment& args) {
+            // check whether the assignment is complete
+            return args.size() >= size;
+        },
+        [](const Assignment&) {
+            // if a complete assignment is reached, we have a solution
+            return 1;
+        },
+        [size](const Assignment& a, const auto& rec) {
+            return sumIf(0,size,
+                [&](int i){ return a.valid(i); },
+                [&](int i){ return rec(Assignment(i,a)); }
+            );
+        }
+    );
+
+    // compute the result
+    return compute(Assignment()).get();
+}
 ````
-
-````Cpp
-auto nqueens = prec(fun(
-	[](const qdata& queen_data) { return queen_data.index >= queen_data.size; },
-	[](const qdata& queen_data) { 
-		return 1; 
-	},
-	[](const qdata& queen_data, const auto& rec) {
-		int solutions = 0;
-
-		auto calls = forEach(0,queen_data.size, [&](int i){
-			qdata queen_data_update = queen_data;
-			queen_data_update.queens[queen_data_update.index] = i;
-			queen_data_update.index++;
-			return run(rec(queen_data_update));
-		}, [&](int i) {
-			return valid_pos(queen_data.queens, queen_data.index, i);
-		});
-
-		for(auto& cur : calls) {
-			solutions += cur.get();
-		}
-	
-		return solutions;
-	}
-));
-````
-The `prec` operator is utilized as for the fibonacci function.
-The only big difference is the lambda for the recursion step.
+The `prec` operator is utilized as for the fibonacci function with the only big difference in the lambda for the recursion step.
 Here the number of recursive calls depends on the size of the chessboard.
-Therefore the `forEach` creates a `vector` with elements on which the `get()`method can be called to get the results of the recursive calls.
-The forEach function also takes an optional lambda which works as a filter to only do the recursive call if the filter is satisfied.
-
-To call the function:
-````Cpp
-qdata queen_data = { std::vector<int>(N, 0), 0, N };
-
-int solutions = nqueens(queen_data).get();
-````
+Therefore the `sumIf` sums the result of the recursive calls for queen positions `0` to `size - 1`.
+The recursive calls are only done for valid positions of the queen. If the position is invalid we know that the number of solutions will be zero.
 
 A full version of this example can be obtained from [here](https://github.com/allscale/allscale_api/blob/master/code/tutorials/src/prec/03_nqueens_prec.cxx). 
