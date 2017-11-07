@@ -18,6 +18,7 @@ Besides that, a number of frequently-used utilities such as containers are offer
 | Name | Description |
 |---|---|
 | [[Grid]] | Regular n-dimensional array, size defined dynamically at creation |
+| [[AdaptiveGrid]] | Refinable n-dimensional array |
 | [[Mesh]] | Multi-layered representation of a graph structure with multiple node and edge types |
 
 ## Parallel Operators
