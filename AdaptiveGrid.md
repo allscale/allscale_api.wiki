@@ -23,9 +23,10 @@ When going up in the layer hierarchy the size of the layer given in the `CellCon
 
 | Member function | Description |
 |---|---|
+| `AdaptiveGridCell& operator=(const T& value)` | Assign `value` to all elements on the selected layer |
 | `T& operator[](const addr_type& addr)` | Read and write access to elements of the selected layer |
 | `const T& operator[](const addr_type& addr) const` | Read access to elements of the selected layer |
-|`allscale::utils::Vector<std::size_t, Dims> getActiveLayerSize()` | Size of the selected layer | 
+|`allscale::utils::Vector<std::size_t, Dims> getActiveLayerSize()` | Size of the selected layer |
 | `void setActiveLayer(unsigned level)` | Set the layer by number |
 | `unsigned getActiveLayer() const` | Get the selected layer number |
 | `template<unsigned Layer>`<br/>`auto getLayer() -> decltype(data.template getLayer<Layer>())&` | Read and write access to layer data by the layer number |

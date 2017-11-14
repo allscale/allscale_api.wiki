@@ -37,7 +37,12 @@ However, the `AdaptiveGrid` introduces additional overhead due to the refine and
 If we now use the `AdaptiveGrid` the program may have this structure:
 
 ````Cpp
-using TwoLayerCellConfig = CellConfig<2, layers<layer<2, 2>>>;
+using TwoLayerCellConfig = CellConfig<
+        2,                     // < we have a 2D adaptive grid
+        layers<                // < with
+            layer<2,2>         // < one 2x2 refinement layer
+        >
+    >;
 
 const int rows = 50;
 const int columns = 50;
@@ -52,31 +57,30 @@ while(!simulation_ends) {
 The `CellConfig` describes the dimension and the size of the different layers in the `AdaptiveGrid`.
 The `TwoLayerCellConfig` is a two layer configuration with `2 x 2` elements for the fine layer and the implicit `1 x 1` single element layer that is always created.
 The number of rows and columns of the `AdaptiveGrid` is now half of the previous numbers because the `AdaptiveGrid` will have the size of the `Grid` if every cell in the `AdaptiveGrid` is using the `2 x 2` layer.
-With the AdaptiveGrid the computation focuses on the important parts and therefore uses less computation power.
-However, this will lead to slightly more inaccurate results due to the less data points.
+With the AdaptiveGrid the computation focuses on the important parts and therefore uses less computation power. However, this will lead to slightly more inaccurate results due to the less data points.
 Note that the `AdaptiveGrid` does not use less memory compared to the implementation with `Grid` because all layers are allocated statically.
 
+The simulation steps now have to be adjusted to fit the `AdaptiveGrid` data structure.
 In most cases the initialization of the fine layer, which is selected by default, is useful.
 For the simulation loop we add a new step `adapt` which refines and coarsens the cells if needed.
 
-If a certain cell seems to be interesting for the simulation the `refineGrid` method allows us to refine the cell to use more data points.
+The `id` function is useful to refine and coarsen a layer.
+````Cpp
+double id(double x) {
+    return x;
+}
+````
+
+If a certain cell seems to be interesting for the simulation the `refine` method allows us to refine the cell to enable more data points.
 The following C++ code refines the cell at `pos` in `AdaptiveGrid u` and sets each new value to the current cell value.
-
 ````Cpp
-u[pos].refineGrid([](const double& element) { 			
-    allscale::utils::StaticGrid<double, 2, 2> newGrid;
-    newGrid.forEach([element](auto& e) { e = element; });
-    return newGrid;
-});
+u[pos].refine(&id);
 ````
 
-If a certain cell is not interesting anymore the `coarsenGrid` method allows to coarsen the cell to use a coarser layer.
-The following code illustrates how this is done by calculating the average:
+If a certain cell is no longer interesting the `coarsen` method allows to coarsen the cell to use a coarser layer.
+The following code calculates the average layer value and sets the coarser layer:
 ````Cpp
-u[pos].coarsenGrid([&](const auto& grid) { 			
-    double count = 0;
-    grid.forEach([&](const double& element) { count += element; });
-    return count / (grid.size()[0] * grid.size()[1]);
-});
+u[pos].coarsen(&id);
 ````
-Accesses to values of the `AdaptiveGrid` also have to be adjusted because the cells may have different granularity.
+
+For the simulation step the access to values of the `AdaptiveGrid` also has to be adjusted because the cells may have different granularity.
