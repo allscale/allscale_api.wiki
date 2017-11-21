@@ -1,5 +1,5 @@
 # Simulation with AdaptiveGrid
-The objective of this tutorial is to illustrate the general use case of the `AdaptiveGrid` data structure and highlight when it should be preferred over a `Grid`.
+The objective of this tutorial is to illustrate the general use of the `AdaptiveGrid` data structure and highlight when it should be preferred over a `Grid`.
 To get an overview of the data structure the reference is a good way to start: [[AdaptiveGrid]]
 
 The codes presented in this tutorial are in pseudocode style. If you look for a full implementation that uses the `AdaptiveGrid` you may look at the [AdaptiveGrid wave simulation sources](https://github.com/allscale/allscale_api/tree/master/code/tutorials/src/adaptivegrid) directory.
@@ -28,14 +28,14 @@ while(!simulation_ends) {
 }
 ````
 
-The `Grid u` is the data structure that contains the current simulation data.
+`Grid u` is the data structure that contains the current simulation data.
 After setting the initial values of the grid, the simulation is executed until a certain condition is fulfilled.
 
 For some simulations there may be parts in the `Grid` that only change slightly or don't change at all.
 If these parts of the `Grid` only have minor impact on the total outcome of the simulation, the `AdaptiveGrid` data structure can be used to reduce the number of data points to simulate.
-The elements of the `AdaptiveGrid` data structure are cells which can switch between layers to change the amount of data points.
-These layers can be switched at runtime to focus the computation power on regions that are interesting for the outcome of the simulation.
-However, the `AdaptiveGrid` introduces additional overhead due to the refine and coarsen of the layers.
+The elements of the `AdaptiveGrid` data structure are cells which can switch between multiple layers of refinement to change the amount of data points.
+These layers can be switched at runtime to focus the computational power on regions that are more interesting or significant for the outcome of the simulation.
+However, the `AdaptiveGrid` introduces additional overhead due to the refining and coarsen of the layers.
 
 ## AdaptiveGrid
 
@@ -61,8 +61,7 @@ while(!simulation_ends) {
 
 The `CellConfig` describes the dimension and the size of the different layers in the `AdaptiveGrid`.
 The `TwoLayerCellConfig` is a two layer configuration with `2 x 2` elements for the fine layer and the implicit `1 x 1` single element layer that is always created.
-The number of rows and columns of the `AdaptiveGrid` is now half of the previous numbers because the `AdaptiveGrid` will have the size of the `Grid` if every cell in the `AdaptiveGrid` is using the `2 x 2` layer.
-With the AdaptiveGrid the computation focuses on the important parts and therefore uses less computation power. However, this will lead to slightly more inaccurate results due to the less data points.
+The number of rows and columns of the `AdaptiveGrid` is now half of the previous numbers because the `AdaptiveGrid` will have the size of the `Grid` if every cell in the `AdaptiveGrid` is using the `2 x 2` layer. However, this will lead to slightly more inaccurate results due to the less data points.
 Note that the `AdaptiveGrid` does not use less memory compared to the implementation with `Grid` because all layers are allocated statically.
 
 The simulation steps now have to be adjusted to fit the `AdaptiveGrid` data structure.
