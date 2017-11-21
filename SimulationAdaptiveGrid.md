@@ -87,4 +87,27 @@ The following code calculates the average layer value and sets the coarser layer
 u[pos].coarsen(&id);
 ````
 
+There is no uniform way to determine whether a cell should be refined or coarsened.
+For the simulations that can be found in the [AdaptiveGrid wave simulation sources](https://github.com/allscale/allscale_api/tree/master/code/tutorials/src/adaptivegrid) the difference between the old and new value decides whether the layer should be changed. For high differences the cell is likely to also have noticeable changes in the next iterations and is therefore viewed in detail.
+
+````Cpp
+const double threshold_refine  = 0.002;
+const double threshold_coarsen = 0.001;
+
+// compute the speed of change (~first derivation)
+double change = fabs(getValue(u[pos]) - getValue(um[pos]));
+
+// alter refinement level if necessary
+if (change > threshold_refine) {
+    refine(u[pos]);
+} else if (change < threshold_coarsen) {
+    coarsen(u[pos]);
+} else {
+    // stay as it is
+}
+````
+
+Note that `um` contains the values of the previous iteration.
+The functions `refine` and `coarsen` also contain a check whether the cell is already on the desired layer.
+
 For the simulation step the access to values of the `AdaptiveGrid` also has to be adjusted because the cells may have different granularity.
