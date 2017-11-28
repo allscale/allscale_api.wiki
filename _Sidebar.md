@@ -11,6 +11,7 @@
   * [[Heat Stencil|HeatStencil]]
   * [[Unstructured Multi-Grid Meshes|Meshes]]
   * [[Nested Recursive Parallelism|RecursiveParallelism]]
+  * [[Simulation with AdaptiveGrid|SimulationAdaptiveGrid]]
   * [[Structured IO|IO]]
 * **Advanced Topics:**
   * [[The prec Operator|Prec]]
