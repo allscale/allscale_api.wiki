@@ -1,6 +1,6 @@
-# `allscale::api::user::pfor`
+# `allscale::api::user::algorithm::pfor`
 
-Defined in header `"allscale/api/user/operator/pfor.h"`
+Defined in header `"allscale/api/user/algorithm/pfor.h"`
 
 The `pfor` operator iterates over a given iterator range and applies a given function (loop body) to the elements of this range in parallel.
 
@@ -9,7 +9,7 @@ The `pfor` operator iterates over a given iterator range and applies a given fun
 Multiple signatures are offered for the `pfor` operator:
 
 ````Cpp
-using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 
 template<typename Iter, typename Body, typename Dependency>
@@ -93,9 +93,9 @@ detail::loop_reference<utils::Vector<Elem,dims>> pfor(const utils::Vector<Elem,D
 
 ````Cpp
 #include <array>
-#include <allscale/api/user/operator/pfor.h>
+#include <allscale/api/user/algorithm/pfor.h>
 
-using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 
@@ -111,9 +111,10 @@ void increment(std::array<int,N>& data) {
 
 ````Cpp
 #include <allscale/api/user/data/grid.h>
-#include <allscale/api/user/operator/pfor.h>
+#include <allscale/api/user/algorithm/pfor.h>
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 using Grid = data::Grid<int, 3>;
 using GridPoint = Grid::coordinate_type;
@@ -135,9 +136,9 @@ void increment(Grid& data) {
 
 ````Cpp
 #include <array>
-#include <allscale/api/user/operator/pfor.h>
+#include <allscale/api/user/algorithm/pfor.h>
 
-using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 
@@ -157,9 +158,9 @@ void initAndIncrement(std::array<int,N>& data) {
 
 ````Cpp
 #include <array>
-#include <allscale/api/user/operator/pfor.h>
+#include <allscale/api/user/algorithm/pfor.h>
 
-using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 
@@ -179,9 +180,9 @@ void initAndIncrement(std::array<int,N>& data) {
 
 ````Cpp
 #include <array>
-#include <allscale/api/user/operator/pfor.h>
+#include <allscale/api/user/algorithm/pfor.h>
 
-using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 

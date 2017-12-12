@@ -99,10 +99,11 @@ Besides compensating for the issues of the `std::array` approach pointed out abo
 To parallelize our operation, the most direct way is to parallelize the outermost `for` loop by replacing it with a `pfor` loop. Fortunately, the AllScale API provides one of those, such that we can do so by writing:
 
 ````Cpp
-#include "allscale/api/user/operator/pfor.h"
+#include "allscale/api/user/algorithm/pfor.h"
 #include "allscale/api/user/data/static_grid.h"
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 100;
 using Matrix = data::StaticGrid<double,N,N>;
@@ -135,10 +136,11 @@ Currently, the outermost loop of the matrix multiplication example is paralleliz
 
 Fortunately, `pfor` supports the definition of iteration spaces of higher dimensions, enabling us to write
 ````Cpp
-#include "allscale/api/user/operator/pfor.h"
+#include "allscale/api/user/algorithm/pfor.h"
 #include "allscale/api/user/data/static_grid.h"
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 100;
 using Matrix = data::StaticGrid<double,N,N>;

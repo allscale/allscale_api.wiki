@@ -95,9 +95,10 @@ To parallelize our operation, the most direct way is to simply replace every `fo
 
 ````Cpp
 #include "allscale/api/user/data/static_grid.h"
-#include "allscale/api/user/operator/pfor.h"
+#include "allscale/api/user/algorithm/pfor.h"
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 const int T = 100;
@@ -136,9 +137,10 @@ By default, `pfor` loops incur an implicit global barrier at the end of the loop
 
 ````Cpp
 #include "allscale/api/user/data/static_grid.h"
-#include "allscale/api/user/operator/pfor.h"
+#include "allscale/api/user/algorithm/pfor.h"
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 const int T = 100;
@@ -169,9 +171,10 @@ At this stage, we reduced global synchronization but did not remove it completel
 
 ````Cpp
 #include "allscale/api/user/data/static_grid.h"
-#include "allscale/api/user/operator/pfor.h"
+#include "allscale/api/user/algorithm/pfor.h"
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 const int T = 100;
@@ -204,9 +207,10 @@ Since stencil computations are a frequently utilized template for large-scale hi
 
 ````Cpp
 #include "allscale/api/user/data/static_grid.h"
-#include "allscale/api/user/operator/stencil.h"
+#include "allscale/api/user/algorithm/stencil.h"
 
 using namespace allscale::api::user;
+using namespace allscale::api::user::algorithm;
 
 const int N = 200;
 const int T = 100;
