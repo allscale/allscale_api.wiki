@@ -15,7 +15,10 @@ template<
 class Mesh;
 ```
 
-The base type of edges connecting nodes of kind `A` with nodes of kind `B` on the same level:
+The `Mesh` data structure consists of _nodes_ which are connected by _edges_. The `Mesh` additionally features different _levels_. Nodes on adjacent levels can be connected using _hierarchies_. Edges only connect nodes on the same level. Therefore each node and edge is at exactly one level.
+
+`edge` is the base type of edges connecting nodes of kind `A` with nodes of kind `B` on the same level.
+All edges in the `Mesh` data structure inherit from `edge` and connect nodes of type `A` (`src_node_kind`) with nodes of type `B` (`trg_node_kind`).
 
 ```Cpp
 template<typename A, typename B>
@@ -25,7 +28,8 @@ struct edge {
 };
 ```
 
-The base type of edges connecting nodes of kind `A` with nodes of kind `B` on adjacent levels:
+`hierarchy` is the base type of edges connecting nodes of kind `A` with nodes of kind `B` on adjacent levels.
+Just like for the `edge` base type, the `hierarchy` base type connects nodes of types `A` and `B` but the nodes are connected on adjacent levels.
 
 ```Cpp
 template<typename A, typename B>
@@ -35,41 +39,15 @@ struct hierarchy {
 };
 ```
 
-The constructor for the list of node kinds to be included in a mesh structure:
-
-```Cpp
-template<typename ... Nodes>
-struct nodes {
-    enum { size = sizeof...(Nodes) };
-};
-```
-
-The constructor for the list of edge kinds to be included in a mesh structure:
-
-```Cpp
-template<typename ... Edges>
-struct edges {
-    enum { size = sizeof...(Edges) };
-};
-```
-
-The constructor for the list of hierarchies to be included in a mesh structure:
-
-```Cpp
-template<typename ... Hierarchies>
-struct hierarchies {
-    enum { size = sizeof...(Hierarchies) };
-};
-```
-
-The type used for addressing nodes within meshes:
+`NodeRef` is the type used for addressing nodes within meshes.
+Whenever you create a new node this will be the type to identify the node.
 
 ```Cpp
 template<typename Kind, unsigned Level = 0>
 struct NodeRef;
 ```
 
-The type used for iterating over lists of nodes, e.g. a list of adjacent nodes:
+`NodeList` is the type used for iterating over lists of nodes, e.g. a list of adjacent nodes:
 
 ```Cpp
 template<typename Kind,unsigned Level>
@@ -93,22 +71,19 @@ using NodeList = utils::range<const NodeRef<Kind,Level>*>;
 | `Mesh& operator=(Mesh&&)` | Move assignment |
 | `const topology_type& getTopologyData() const` | Read access to the topology data |
 | `const partition_tree_type& getPartitionTree() const` | Read access to the partition tree |
-| `template<typename Kind,unsigned Level = 0>` <br/> `std::size_t getNumNodes() const` | Get number of nodes of type `Kind` on level `Level` |
+| `template<typename Kind,unsigned Level = 0>` <br/> `std::size_t getNumNodes() const` | Get number of nodes of type `Kind` on `Level` |
 | `template<typename EdgeKind, typename A, unsigned Level, typename B = typename EdgeKind::trg_node_kind>` <br/> `NodeList<B,Level> getSinks(const NodeRef<A,Level>& a) const` | Get all sinks with `a` as source |
 | `template<typename EdgeKind, typename A,	unsigned Level, typename B = typename EdgeKind::trg_node_kind>` <br/> `NodeRef<B,Level> getSink(const NodeRef<A,Level>& a) const` | Get sink of edges with source `a` if there is only a single edge |
 | `template<typename EdgeKind, typename B, unsigned Level, typename A = typename EdgeKind::src_node_kind>` <br/> `NodeList<A,Level> getSources(const NodeRef<B,Level>& b) const` | Get all sources with `a` as sink |
 | `template<typename EdgeKind, typename B, unsigned Level, typename A = typename EdgeKind::src_node_kind>` <br/> `NodeRef<A,Level> getSource(const NodeRef<B,Level>& b) const` | Get source of edges with sink `a` if there is only a single edge |
-| `template<typename EdgeKind, typename A, unsigned Level, typename B = typename EdgeKind::trg_node_kind>` <br/> `std::enable_if_t<std::is_same<A,typename EdgeKind::src_node_kind>::value,NodeRef<B,Level>>` <br/> `getNeighbor(const NodeRef<A,Level>& a) const` | Get sources if `a` is a sink |
-| `template<typename EdgeKind, typename A, unsigned Level, typename B = typename EdgeKind::trg_node_kind>` <br/> `std::enable_if_t<std::is_same<A,typename EdgeKind::src_node_kind>::value,NodeList<B,Level>>` <br/> `getNeighbors(const NodeRef<A,Level>& a) const` | Get source if `a` is a sink |
-| `template<typename EdgeKind, typename A, unsigned Level, typename B = typename EdgeKind::src_node_kind>` <br/> `std::enable_if_t<std::is_same<A,typename EdgeKind::trg_node_kind>::value,NodeRef<B,Level>>` <br/> `getNeighbor(const NodeRef<A,Level>& a) const` | Get sinks if `a` is a source |
-| `template<typename EdgeKind, typename A, unsigned Level, typename B = typename EdgeKind::src_node_kind>` <br/> `std::enable_if_t<std::is_same<A,typename EdgeKind::trg_node_kind>::value,NodeList<B,Level>>` <br/> `getNeighbors(const NodeRef<A,Level>& a) const` | Get sink if `a` is a source |
+| `template<typename EdgeKind, typename A, unsigned Level, typename B = typename EdgeKind::trg_node_kind>` <br/> `getNeighbor(const NodeRef<A,Level>& a) const` | Get neighbor of `a` |
 | `template<typename Hierarchy, typename A, unsigned Level, typename B = typename Hierarchy::parent_node_kind>` <br/> `NodeRef<B,Level+1> getParent(const NodeRef<A,Level>& a) const` | Get parent nodes of `a` |
 | `template<typename Hierarchy, typename A, unsigned Level, typename B = typename Hierarchy::child_node_kind>` <br/> `NodeList<B,Level-1> getChildren(const NodeRef<A,Level>& a) const` | Get child notes of `a` |
-| `template<typename Kind, unsigned Level = 0, typename Body>` <br/> `void forAll(const Body& body) const` | Call `body` for each node of kind `Kind` and level `Level` |
-| `template<typename Kind, unsigned Level = 0, typename Body>` <br/> `detail::scan_reference pforAll(const Body& body)` | Call `body` for each node of kind `Kind` and level `Level` in parallel |
-| `template<typename Kind, unsigned Level = 0, typename MapOp, typename ReduceOp, typename InitLocalState, typename ReduceLocalState>` <br/> `typename utils::lambda_traits<ReduceLocalState>::result_type preduce(const MapOp& map, const ReduceOp& reduce, const InitLocalState& init, const ReduceLocalState& exit) const` | Apply the `preduce` operator to nodes of kind `Kind` on level `Level` |
-| `template<typename Kind, unsigned Level = 0, typename MapOp, typename ReduceOp, typename InitLocalState>` <br/> `typename utils::lambda_traits<ReduceOp>::result_type preduce(const MapOp& map, const ReduceOp& reduce, const InitLocalState& init) const` | Apply the `preduce` operator to nodes of kind `Kind` on level `Level` with default `ReduceLocalState` operator |
-| `template<typename Kind, unsigned Level = 0, typename MapOp, typename ReduceOp>` <br/> `typename utils::lambda_traits<ReduceOp>::result_type preduce(const MapOp& map, const ReduceOp& reduce) const` | Apply the `preduce` operator to nodes of kind `Kind` on level `Level` with default `ReduceLocalState` and `InitLocalState` operator |
+| `template<typename Kind, unsigned Level = 0, typename Body>` <br/> `void forAll(const Body& body) const` | Call `body` for each node of `Kind` on `Level` |
+| `template<typename Kind, unsigned Level = 0, typename Body>` <br/> `detail::scan_reference pforAll(const Body& body)` | Call `body` for each node of `Kind` on `Level` in parallel |
+| `template<typename Kind, unsigned Level = 0, typename MapOp, typename ReduceOp, typename InitLocalState, typename ReduceLocalState>` <br/> `typename utils::lambda_traits<ReduceLocalState>::result_type preduce(const MapOp& map, const ReduceOp& reduce, const InitLocalState& init, const ReduceLocalState& exit) const` | Apply the `preduce` operator to nodes of `Kind` on `Level` |
+| `template<typename Kind, unsigned Level = 0, typename MapOp, typename ReduceOp, typename InitLocalState>` <br/> `typename utils::lambda_traits<ReduceOp>::result_type preduce(const MapOp& map, const ReduceOp& reduce, const InitLocalState& init) const` | Apply the `preduce` operator to nodes of `Kind` on  `Level` with default `ReduceLocalState` operator |
+| `template<typename Kind, unsigned Level = 0, typename MapOp, typename ReduceOp>` <br/> `typename utils::lambda_traits<ReduceOp>::result_type preduce(const MapOp& map, const ReduceOp& reduce) const` | Apply the `preduce` operator to nodes of `Kind` on `Level` with default `ReduceLocalState` and `InitLocalState` operator |
 | `template<typename NodeKind, typename T, unsigned Level = 0>` <br/> `MeshData<NodeKind,T,Level,partition_tree_type> createNodeData() const` | Create node data |
 | `template<typename NodeKind, typename T, unsigned N, unsigned Level = 0>` <br/> `std::array<MeshData<NodeKind,T,Level,partition_tree_type>, N> createNodeDataArray() const` | Create array of node data |
 | `template<typename ... Properties>` <br/> `MeshProperties<Levels,partition_tree_type,Properties...> createProperties() const` | Create properties |
@@ -137,8 +112,8 @@ class MeshBuilder;
 
 | Member function | Description |
 |---|---|
-| `template<typename Kind,unsigned Level = 0>` <br/> `NodeRef<Kind,Level> create()` | Create a new node with kind `Kind` at level `Level` |
-| `template<typename Kind,unsigned Level = 0>` <br/> `NodeRange<Kind,Level> create(unsigned num)` | Create `num` new node with kind `Kind` at level `Level` |
+| `template<typename Kind,unsigned Level = 0>` <br/> `NodeRef<Kind,Level> create()` | Create a new node of `Kind` at `Level` |
+| `template<typename Kind,unsigned Level = 0>` <br/> `NodeRange<Kind,Level> create(unsigned num)` | Create `num` new node of `Kind` at `Level` |
 | `template<typename EdgeKind, typename NodeKindA, typename NodeKindB, unsigned Level>` <br/> `void link(const NodeRef<NodeKindA,Level>& a, const NodeRef<NodeKindB,Level>& b)` | Link two nodes on the same level |
 | `template<typename HierarchyKind, typename NodeKindA, typename NodeKindB, unsigned LevelA, unsigned LevelB>` <br/> `void link(const NodeRef<NodeKindA,LevelA>& parent, const NodeRef<NodeKindB,LevelB>& child` | Link two nodes on adjacent levels in the hierarchies |
 | `template<typename Partitioner, unsigned PartitionDepth = 0>` <br/> `mesh_type<PartitionDepth> build(const Partitioner& partitioner) const &` | Partition using the `partitioner` |
@@ -185,9 +160,7 @@ struct Cell2Child : public data::hierarchy<Cell,Cell> {};
 // cell properties
 struct CellVolume : public data::mesh_property<Cell,double> {};
 
-/*
-* MeshBuilder
-*/
+// -- MeshBuilder --
 
 data::MeshBuilder<
     data::nodes<Cell>,              // < list of node types in each level
@@ -212,9 +185,7 @@ mesh_builder.link<Cell2Child>(c3,c1);
 mesh_builder.link<Cell2Child>(c3,c2);
 
 
-/*
-* Mesh
-*/
+// -- Mesh --
 
 // build mesh
 auto mesh = mesh_builder.build();
@@ -234,9 +205,7 @@ assert_eq(1, mesh.getSources<Cell2Cell>(c2).size());
 assert_eq(c2, mesh.getSource<Cell2Cell>(c1));
 assert_eq(c1, mesh.getSource<Cell2Cell>(c2));
 
-/*
-* MeshProperties
-*/
+// -- MeshProperties --
 
 auto properties = mesh.createProperties<CellVolume>();
 
