@@ -269,7 +269,7 @@ struct TemperatureStage {
     }
 
     void prolongateTo(TemperatureStage<Mesh,Level-1>& childStage) {
-        //go from this stage to child stage
+        // go from this stage to child stage
         // ...
     }
 }

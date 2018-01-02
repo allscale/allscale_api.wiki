@@ -25,6 +25,24 @@ For an implementation using the V-cycle operator take a look at the [[Meshes]] t
 | `template<unsigned Level = 0>` <br/> `const StageBody<Mesh,Level>& getStageBody() const` | Read access to the stage body on `Level` |
 | `template<unsigned Level = 0>` <br/> `StageBody<Mesh,Level>& getStageBody()` | Mutable access to the stage body on `Level` |
 
+## StageBody
+
+The `VCycle` class takes the `StageBody` as template argument.
+
+```Cpp
+StageBody<Mesh,Level>
+```
+
+The `StageBody` has to implement the following methods:
+
+| Member function | Description |
+|---|---|
+| `StageBody(const Mesh& mesh)` | Construct a `StageBody` with mesh |
+| `void computeFineToCoarse()` | compute stage while going up the hierarchy |
+| `void computeCoarseToFine()` | compute stage while going down the hierarchy |
+| `void restrictFrom(StageBody<Mesh,Level-1>& childStage)` | go from child stage to this stage (going up the hierarchy) |
+| `void prolongateTo(StageBody<Mesh,Level-1>& childStage)` | go from this stage to child stage (going down the hierarchy) |
+
 ## Examples
 
 ```Cpp
