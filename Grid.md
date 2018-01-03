@@ -36,7 +36,7 @@ The `Grid` data structure represents a regular n-dimensional array of values, wi
 ```Cpp
 #include <allscale/api/user/data/grid.h>
 
-using allscale::api::user::data;
+using namespace allscale::api::user::data;
 
 // create a two-dimensional grid of integers of size 10x20
 Grid<int,2> grid({10,20});
