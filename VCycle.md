@@ -45,6 +45,19 @@ The `StageBody` has to implement the following methods:
 
 ## Examples
 
+The code below uses the `TestStage` as `StageBody`.
+The constructor of the struct initializes the `updateCounters` by settings it to 0 for all `Cell`s on that layer.
+
+The `VCycle` starts by calling `computeFineToCoarse` on layer zero which will increase the counter for each `Cell` on that layer by one.
+The `restrictFrom` method will be called afterwards and just copy the value of the `Cell`s of layer zero to the `Cell`s of layer one.
+This will be repeated until `computeFineToCoarse` is called for the top layer.
+In the example code the `Cell`s of the top layer will have a value of three.
+
+When going down the hierarchy of the mesh `restrictFrom` copies the value of the higher layer to the lower layer.
+Afterwards the `computeCoarseToFine` increases the value of each `Cell` by one.
+This is repeated until the bottom layer is reached. In the case of the example code the value of each `Cell` at the bottom layer is five.
+The `VCycle` gets executed 10 times which will result in the resulting value of 50 for each `Cell` at the bottom layer.
+
 ```Cpp
 #include "allscale/api/user/data/mesh.h"
 #include "allscale/api/user/algorithm/vcycle.h"
