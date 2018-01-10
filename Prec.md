@@ -51,9 +51,9 @@ auto def = group(
         [](int x)->bool { return x == 0; },
         [](int)->int { return 1; },
         [](int, const auto& A, const auto& B, const auto& C)->int {
-            EXPECT_EQ(1,A(0).get());
-            EXPECT_EQ(2,B(0).get());
-            EXPECT_EQ(3,C(0).get());
+            assert_eq(1,A(0).get());
+            assert_eq(2,B(0).get());
+            assert_eq(3,C(0).get());
             return 1;
         }
     ),
@@ -62,9 +62,9 @@ auto def = group(
         [](int x)->bool { return x == 0; },
         [](int)->int { return 2; },
         [](int, const auto& A, const auto& B, const auto& C)->int {
-            EXPECT_EQ(1,A(0).get());
-            EXPECT_EQ(2,B(0).get());
-            EXPECT_EQ(3,C(0).get());
+            assert_eq(1,A(0).get());
+            assert_eq(2,B(0).get());
+            assert_eq(3,C(0).get());
             return 2;
         }
     ),
@@ -73,9 +73,9 @@ auto def = group(
         [](int x)->bool { return x == 0; },
         [](int)->int { return 3; },
         [](int, const auto& A, const auto& B, const auto& C)->int {
-            EXPECT_EQ(1,A(0).get());
-            EXPECT_EQ(2,B(0).get());
-            EXPECT_EQ(3,C(0).get());
+            assert_eq(1,A(0).get());
+            assert_eq(2,B(0).get());
+            assert_eq(3,C(0).get());
             return 3;
         }
     )
