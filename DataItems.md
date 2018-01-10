@@ -28,26 +28,18 @@ The following code provides some examples on how the region class can be utilize
 ````Cpp
 using Region = GridRegion<2>;
 
-Region a({3,3},{5,5});
-Region b({5,5},{8,8});
-Region c({3,5},{5,8});
-Region d({5,3},{8,5});
+Region a({0,0},{2,2});
+Region b({2,0},{4,2});
 
-Region ab = Region::merge(a,b);
-Region cd = Region::merge(c,d);
+Region ab = Region::merge(a, b);
+assert_eq("{[[0,0] - [4,2]]}", toString(ab));
 
-assert_eq("{[[3,3] - [5,5]],[[5,5] - [8,8]]}",toString(ab));
-assert_eq("{[[3,5] - [5,8]],[[5,3] - [8,5]]}",toString(cd));
+Region a_intersect_b = Region::intersect(a, b);
+assert_true(a_intersect_b.empty());
 
-
-Region abc = Region::merge(ab,c);
-Region abd = Region::merge(ab,d);
-
-assert_eq("{[[3,3] - [5,8]],[[5,5] - [8,8]]}",toString(abc));
-assert_eq("{[[3,3] - [5,5]],[[5,3] - [8,8]]}",toString(abd));
-
-assert_eq("{[[3,3] - [8,8]]}",toString(Region::merge(ab,cd)));
-assert_eq("{[[3,3] - [8,8]]}",toString(Region::merge(abc,d)));
+Region ab_intersect_b = Region::intersect(ab, b);
+assert_false(ab_intersect_b.empty());
+assert_eq(b, ab_intersect_b);
 ````
 
 ## Fragment
@@ -70,19 +62,45 @@ using Region = GridRegion<2>;
 using Fragment = GridFragment<int,2>;
 using SharedData = GridSharedData<2>;
 
-// total size:
-Point size = { 500, 1000 };
+Point size = { 500, 500 };
 
 SharedData shared { size };
 
 // upper half
-Region partA({0,0},{250,1000});
+Region partA({0,0},{250,500});
+// lower half
+Region partB({250,0},{500,500});
 
 // create fragments
 Fragment fA(shared,partA);
+Fragment fB(shared,partB);
 
 // initialize
-fA.mask().forEach([](auto& p) { p = 0; });
+fA.mask().forEach([](auto& p) { p = 1; });
+fB.mask().forEach([](auto& p) { p = 2; });
+
+// third region
+Region full({0,125},{500,375});
+
+Fragment fC(shared,full);
+
+// insert values of fA and fB
+fC.insert(fA,Region::intersect(full,partA));
+fC.insert(fB,Region::intersect(full,partB));
+
+auto grid = fC.mask();
+for(int i = 0; i < 500; i++) {
+    for(int j = 125; j < 375; j++) {
+        if(i < 250) {
+            // inserted from fA
+            assert_eq((grid[{i, j}]), 1);
+        }
+        else {
+            // inserted from fB
+            assert_eq((grid[{i, j}]), 2);
+        }
+    }
+}
 ````
 
 ## Shared Data Segments
